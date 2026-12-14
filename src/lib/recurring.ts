@@ -2,7 +2,7 @@ import type { EventItem } from "./types";
 import { addDays, dayKey, weekday } from "./event-types";
 
 /**
- * Weekly events that happen all year (parkruns). Dates are worked out here, so there is nothing to
+ * Weekly events that happen all year (parkruns, pub quizzes, the Ram Quarter market). Dates are worked out here, so there is nothing to
  * update each week. Times and places come from the organisers' own pages (linked on each event).
  * To add one, add a line to WEEKLY. weekday: 0 = Sunday ... 6 = Saturday.
  */
@@ -43,11 +43,12 @@ interface Weekly {
   description: string;
   link: string;
   price?: string;
-  photo: Photo;
+  photo?: Photo;
 }
 
 const COUNCIL_PARKRUN = "https://www.wandsworth.gov.uk/leisure-and-culture/sport-and-fitness/sports-offer/parkrun/";
 const CHECK = " Events are sometimes cancelled, so check the parkrun page before you go.";
+const CHECK_VENUE = " Holiday weeks can differ, so check with the organiser before you go.";
 
 const WEEKLY: Weekly[] = [
   {
@@ -121,6 +122,53 @@ const WEEKLY: Weekly[] = [
     description: "Free weekly timed 2k for ages 4 to 14. Register once on parkrun.org.uk." + CHECK,
     link: "https://www.parkrun.org.uk/battersea-juniors/course/",
     price: "Free",
+  },
+  {
+    id: "leather-bottle-monday-quiz",
+    title: "Monday Pub Quiz at The Leather Bottle",
+    weekday: 1,
+    time: "19:00",
+    venueName: "The Leather Bottle, Garratt Lane",
+    description: "Weekly Monday pub quiz in Earlsfield, with a bar tab prize." + CHECK_VENUE,
+    link: "https://www.designmynight.com/london/pubs/earlsfield/the-leather-bottle/monday-pub-quiz",
+  },
+  {
+    id: "alma-tuesday-quiz",
+    title: "Queen of the Quiz at The Alma",
+    weekday: 2,
+    time: "19:00",
+    venueName: "The Alma",
+    description: "Weekly Tuesday quiz upstairs at The Alma, for teams of up to six. Booking ahead is recommended." + CHECK_VENUE,
+    link: "https://www.almawandsworth.com/whats-on/",
+    price: "£3 per person",
+  },
+  {
+    id: "ram-quarter-saturday-market",
+    title: "Saturday Market at the Ram Quarter",
+    weekday: 6,
+    time: "10:30",
+    venueName: "Ram Quarter",
+    description: "Weekly Saturday market at the Ram Quarter, 10.30am to 3pm." + CHECK_VENUE,
+    link: "https://ramquarter.com/whats-on/saturday-market/",
+  },
+  {
+    id: "sambrooks-sunday-quiz",
+    title: "Quiz Up at the Brewery (Sunday quiz)",
+    weekday: 0,
+    time: "19:00",
+    venueName: "Sambrook's Brewery Tap, Ram Quarter",
+    description: "Weekly Sunday quiz at Sambrook's Taproom, with a bar tab for the winning team." + CHECK_VENUE,
+    link: "https://www.sambrooksbrewery.co.uk/blogs/whats-on/quiz-up-at-the-brewery-sunday-quiz-night-returns-to-sambrooks-taproom",
+    price: "£2.50 per person",
+  },
+  {
+    id: "east-hill-sunday-quiz",
+    title: "Sunday Pub Quiz at The East Hill",
+    weekday: 0,
+    time: "19:30",
+    venueName: "The East Hill",
+    description: "Weekly Sunday pub quiz on Alma Road." + CHECK_VENUE,
+    link: "https://theeasthill.co.uk/whats-on/",
   },
 ];
 
@@ -231,7 +279,7 @@ export const RUN_CLUBS: RunClub[] = [
   {
     id: "clapham-runners",
     name: "Clapham Runners",
-    when: "Tuesdays 8pm (track), Thursdays 7pm (Clapham Common)",
+    when: "Tuesdays 7.30pm (Clapham Common), Thursdays 7.30pm (track)",
     place: "Battersea Millennium Arena and Clapham Common",
     area: "Clapham",
     description: "Friendly club with coached speed work on the track and a group interval session on the common. Try a few sessions before joining. Their site has no date on it, so check with them first.",
